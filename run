@@ -1,0 +1,10 @@
+#!/bin/zsh
+set -eu
+root="${0:A:h}"
+export HF_HOME="$root/runtime/huggingface" HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_OFFLINE=1
+export PATH="$root/runtime:$PATH" PYTHONDONTWRITEBYTECODE=1
+if [[ ! -x "$root/runtime/pron/bin/python" ]]; then
+    echo "Run zsh setup.sh from the repository first." >&2
+    exit 1
+fi
+exec "$root/runtime/pron/bin/python" "$root/analyze.py" "$@"
