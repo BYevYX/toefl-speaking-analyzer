@@ -8,9 +8,31 @@ A local command-line tool for English speaking practice on Apple Silicon Macs. I
 | `repeat` | Seven prompt and response pairs, or manually marked pairs | Word differences and pronunciation against the recorded speaker |
 | `interview` | Four interview responses or manually marked answers | Pace, pauses and free-speech pronunciation for each answer |
 
+## System requirements and model sizes
+
+| Component | Practical minimum for the default setup |
+| --- | --- |
+| Mac | Apple Silicon (M1 or newer), native arm64 macOS terminal |
+| Unified memory | 8 GB estimated, 16 GB recommended when multitasking |
+| Free disk space | Allow 8 GB for setup, including dependencies, caches and build files |
+| Tools | Python 3.12, Git, CMake, FFmpeg and Xcode Command Line Tools |
+| Network | Required for initial downloads. Analysis runs offline. |
+
+Memory and disk figures are planning estimates. The pronunciation process peaked at about **3.65 GB** of resident memory across two runs on an 11-second sample. Longer recordings and other applications can increase total memory use. The lowest supported macOS version and RAM configuration have not been tested.
+
+| Default model | Purpose | Weight file size |
+| --- | --- | ---: |
+| Whisper small.en | Transcription | 487.6 MB |
+| Silero VAD 6.2 | Speech and pause detection | 0.89 MB |
+| Wav2Vec2 large-960h | Word recognition | 1.262 GB |
+| Wav2Vec2 LV-60 espeak CV-FT | Phoneme recognition | 1.264 GB |
+| **Total** | **Default model weights only** | **3.014 GB** |
+
+Sizes use decimal units and exclude optional MLX weights, cached copies and software. Models load on demand. No background service keeps them in memory.
+
 ## Set up on macOS
 
-Use a native arm64 terminal, Xcode Command Line Tools, [Homebrew](https://brew.sh/) and several GB of free disk space. Install the command line tools with `xcode-select --install` if needed. Then run the following commands.
+Use a native arm64 terminal, Xcode Command Line Tools and [Homebrew](https://brew.sh/). Install the command line tools with `xcode-select --install` if needed. Then run the following commands.
 
 ```sh
 brew install python@3.12 cmake ffmpeg
